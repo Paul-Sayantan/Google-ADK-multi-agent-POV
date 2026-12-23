@@ -7,16 +7,14 @@
 Usage:
     uv run run_agent.py "Check order ORD-1001 and open a high priority ticket for a duplicate charge."
 """
-
-import asyncio
 import os
-import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
+import uuid
 
 from support_agent.agent import root_agent
 # from support_agent.multiagent import root_agent
@@ -31,10 +29,10 @@ if not os.getenv("GOOGLE_API_KEY") and os.getenv("GEMINI_API_KEY"):
 
 APP_NAME = "support_app"
 USER_ID = "learner-1"
-SESSION_ID = "session-1"
+SESSION_ID = str(uuid.uuid4())
 
 
-async def ask_agent(prompt: str) -> None:
+async def ask_agent(order_id: str, question: str) -> str:
     session_service = InMemorySessionService()
     await session_service.create_session(
         app_name=APP_NAME, user_id=USER_ID, session_id=SESSION_ID
@@ -42,10 +40,14 @@ async def ask_agent(prompt: str) -> None:
     runner = Runner(
         agent=root_agent, app_name=APP_NAME, session_service=session_service
     )
-
+    prompt = f"""
+    Order ID: {order_id}
+    Customer question: {question}
+    """
     message = types.Content(role="user", parts=[types.Part(text=prompt)])
     print(f"User: {prompt}\n")
 
+    final_response = ""
     async for event in runner.run_async(
         user_id=USER_ID, session_id=SESSION_ID, new_message=message
     ):
@@ -56,15 +58,5 @@ async def ask_agent(prompt: str) -> None:
                 elif part.function_response:
                     print(f"[tool result] {part.function_response.name} -> {part.function_response.response}")
         if event.is_final_response() and event.content and event.content.parts:
-            print(f"\nAgent: {event.content.parts[0].text}")
-
-
-def main() -> None:
-    prompt = " ".join(sys.argv[1:]).strip() or (
-        "Can you check order ORD-1001 and open a high priority ticket for the duplicate charge?"
-    )
-    asyncio.run(ask_agent(prompt))
-
-
-if __name__ == "__main__":
-    main()
+            final_response = event.content.parts[0].text
+    return final_response

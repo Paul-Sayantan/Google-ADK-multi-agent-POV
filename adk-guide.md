@@ -94,6 +94,7 @@ uv run --with google-adk adk web
 ```
 
 Open `http://127.0.0.1:8000` in your browser, select **support_agent** from the top-left dropdown, and chat. The UI shows:
+
 - Every tool call and its JSON arguments/response
 - Session state and event timeline
 - Token usage and latency per turn
@@ -136,9 +137,9 @@ In `support_agent/agent.py`:
 
 ## 5. Troubleshooting
 
-| Symptom | Cause and fix |
-|---|---|
-| `No agents found` in `adk web` | Run `adk web` from `gcp\adk` (the parent of `support_agent`), not inside `support_agent`. |
-| `Missing key inputs argument` / auth error | Create `support_agent\.env` with `GOOGLE_API_KEY=...` and `GOOGLE_GENAI_USE_VERTEXAI=FALSE`. |
-| `429 RESOURCE_EXHAUSTED` on Vertex AI | Switch `support_agent\.env` to `GOOGLE_GENAI_USE_VERTEXAI=FALSE` with `GOOGLE_API_KEY`, or wait for quota. |
-| Long-path errors from `uv` on Windows | Run `$env:UV_CACHE_DIR="C:\uvc"` first. |
+| Symptom                                    | Cause and fix                                                                                              |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `No agents found` in `adk web`             | Run `adk web` from `gcp\adk` (the parent of `support_agent`), not inside `support_agent`.                  |
+| `Missing key inputs argument` / auth error | Create `support_agent\.env` with `GOOGLE_API_KEY=...` and `GOOGLE_GENAI_USE_VERTEXAI=FALSE`.               |
+| `429 RESOURCE_EXHAUSTED` on Vertex AI      | Switch `support_agent\.env` to `GOOGLE_GENAI_USE_VERTEXAI=FALSE` with `GOOGLE_API_KEY`, or wait for quota. |
+| Long-path errors from `uv` on Windows      | Run `$env:UV_CACHE_DIR="C:\uvc"` first.                                                                    |

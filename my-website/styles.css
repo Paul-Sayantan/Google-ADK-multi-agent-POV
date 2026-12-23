@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75,100..900;1,75,100..900&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+}
+
+.centered-div {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+#support-form,
+.centered-div > section {
+  width: 100%;
+  max-width: 480px;
+}
+
+.test {
+  margin: 0 0 16px;
+  color: blue;
+  background-color: black;
+  font-family: "Roboto", sans-serif;
+  font-size: 48px;
+  padding: 8px 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+button {
+  min-height: 30px;
+  width: 200px;
+  padding: 5px;
+  border: 2px solid red;
+  margin: 5px;
+  cursor: pointer;
+}
+
+#agent-response {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75,100..900;1,75,100..900&display=swap");
+.test {
+  color: blue;
+  background-color: black;
+  font-family: "Roboto", sans-serif;
+  font-size: 48px;
+}
+
+button {
+  height: 30px;
+  width: 200px;
+  padding: 5px;
+  border: 2px solid red;
+  margin: 5px;
+}
+
+.centered-div{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */

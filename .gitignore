@@ -47,3 +47,7 @@ documents/*
 
 *.log
 *.pkl
+
+# ADK session data
+.adk/
+*.db
